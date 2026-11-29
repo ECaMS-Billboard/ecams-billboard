@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { API_BASE_URL } from "../config";
 import firework from './fireworks/firework.gif';
@@ -9,48 +10,66 @@ function Upload() {
   const [email, setEmail] = useState('');
   const [eventDate, setEventDate] = useState('');
   const [uploadMessage, setUploadMessage] = useState('');
+  const [messageType, setMessageType] = useState('');
   const [showFireworks, setShowFireworks] = useState(false);
   const [expiryDate, setExpiryDate] = useState('');
+  const [uploading, setUploading] = useState(false);
 
   // Handle file input change
   const handleFileChange = (e) => {
     const userImg = e.target.files[0];
 
     if (userImg) {
+      if (!userImg.type.startsWith('image/')) {
+        setUploadMessage('Please select a valid image file.');
+        setMessageType('error');
+        return;
+      }
+
       const imgUrl = URL.createObjectURL(userImg);
+
       setImage(imgUrl);
       setFile(userImg);
       setUploadMessage('');
+      setMessageType('');
     }
   };
 
   // Upload image to backend
   const uploadImage = async () => {
     if (!email) {
-      alert("Please enter your email first!");
+      setUploadMessage('Please enter your email address first.');
+      setMessageType('error');
       return;
     }
 
-    
-
     if (!file) {
-      alert("Please select an image first!");
+      setUploadMessage('Please select an image first.');
+      setMessageType('error');
       return;
     }
 
     const formData = new FormData();
+
     formData.append('file', file);
     formData.append('email', email);
+
     if (eventDate) {
-  formData.append('eventDate', eventDate);
-  }
-    formData.append('description', "UPLOAD TEST");
-    formData.append('notes', "UPLOAD TEST") ;
+      formData.append('eventDate', eventDate);
+    }
+
+    formData.append('description', 'UPLOAD TEST');
+    formData.append('notes', 'UPLOAD TEST');
+
     if (expiryDate) {
       formData.append('expiresAt', expiryDate);
     }
 
     try {
+      setUploading(true);
+      setUploadMessage('Uploading your poster...');
+      setMessageType('info');
+
       const response = await fetch(`${API_BASE_URL}/upload`, {
         method: 'POST',
         body: formData,
@@ -59,20 +78,39 @@ function Upload() {
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        alert(data.error || 'Upload failed. Please try again.');
+        setUploadMessage(
+          data.error || 'Your image could not be uploaded. Please try again.'
+        );
+
+        setMessageType('error');
+
         console.error('Upload failed:', data);
         return;
       }
 
       console.log('Upload successful:', data);
 
-      setUploadMessage(data.message || 'Poster submitted successfully. It is now pending approval.');
+      // Successful upload notification
+      setUploadMessage(
+        'Your image was successfully uploaded! Your submission has been received and is now awaiting manual approval.'
+      );
+
+      setMessageType('success');
       setShowFireworks(true);
 
+      // Clear form after successful upload
       setImage(null);
       setFile(null);
       setEmail('');
       setEventDate('');
+      setExpiryDate('');
+
+      // Reset file input
+      const fileInput = document.getElementById('fileInput');
+
+      if (fileInput) {
+        fileInput.value = '';
+      }
 
       setTimeout(() => {
         setShowFireworks(false);
@@ -80,13 +118,23 @@ function Upload() {
 
     } catch (error) {
       console.error('Error uploading image:', error);
-      setUploadMessage('Network or server error. Please try again later.');
+
+      setUploadMessage(
+        'A network or server error occurred. Your image may not have been uploaded. Please try again.'
+      );
+
+      setMessageType('error');
+
+    } finally {
+      setUploading(false);
     }
   };
 
   return (
     <div className="min-h-screen bg-black py-12 px-4 sm:px-6 lg:px-8 relative">
+
       <div className="max-w-md mx-auto">
+
         <h1 className="text-red-500 text-3xl font-bold mb-4">
           Poster Submission Portal
         </h1>
@@ -102,21 +150,27 @@ function Upload() {
             className="w-full text-white bg-neutral-700 placeholder-gray-300 py-3 px-4 rounded-lg shadow"
             required
           />
+
           {/* Event date */}
           <div>
-          <label className="text-white text-sm mb-1 block">
-          Event date (optional)
-          </label>
-          <input
-          type="date"
-          value={eventDate}
-          onChange={(e) => setEventDate(e.target.value)}
-          className="w-full text-white bg-neutral-700 py-3 px-4 rounded-lg shadow"
-          />
+            <label className="text-white text-sm mb-1 block">
+              Event date (optional)
+            </label>
+
+            <input
+              type="date"
+              value={eventDate}
+              onChange={(e) => setEventDate(e.target.value)}
+              className="w-full text-white bg-neutral-700 py-3 px-4 rounded-lg shadow"
+            />
           </div>
-          {/* Expiry date input */}
+
+          {/* Expiration date input */}
           <div>
-            <label className="text-white text-sm mb-1 block">Expiration date (optional)</label>
+            <label className="text-white text-sm mb-1 block">
+              Expiration date (optional)
+            </label>
+
             <input
               type="date"
               value={expiryDate}
@@ -128,8 +182,8 @@ function Upload() {
           {/* Choose image button */}
           <button
             onClick={() => document.getElementById('fileInput').click()}
-            className="block text-white bg-neutral-700 hover:bg-neutral-600 py-3 px-4
-                       rounded-lg shadow text-center transition hover:-translate-y-1"
+            disabled={uploading}
+            className="block text-white bg-neutral-700 hover:bg-neutral-600 py-3 px-4 rounded-lg shadow text-center transition hover:-translate-y-1 disabled:opacity-50"
           >
             Click to upload image!
           </button>
@@ -143,28 +197,102 @@ function Upload() {
             onChange={handleFileChange}
           />
 
-          {/* Display upload button after an image is selected */}
+          {/* Submission information - Collapsible FAQ */}
+          <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4">
+
+            <h2 className="text-white text-lg font-bold mb-2">
+              Before Submitting Your Poster
+            </h2>
+
+            {/* Image quality */}
+            <details className="border-b border-neutral-700 py-3">
+              <summary className="text-red-400 font-semibold cursor-pointer">
+                How can I get the best image quality?
+              </summary>
+
+              <p className="text-gray-300 text-sm mt-2">
+                Upload the original, high-resolution image whenever possible.
+                PNG and JPEG formats are recommended. Please keep image size
+                to about 1024 x 1536 px for best use and approval
+              </p>
+            </details>
+
+            {/* Approval time */}
+            <details className="border-b border-neutral-700 py-3">
+              <summary className="text-red-400 font-semibold cursor-pointer">
+                How long before my poster is on the ECaMS Billboard?
+              </summary>
+
+              <p className="text-gray-300 text-sm mt-2">
+                All submissions are manually reviewed by each team, and should
+                be on the billboard within the next 2-3 days. However, near end of
+                semester, submission times may be longer or shorter depending on
+                the transfer of team controll goes.
+              </p>
+            </details>
+
+            {/* Upload confirmation */}
+            <details className="py-3">
+              <summary className="text-red-400 font-semibold cursor-pointer">
+                Was my image uploaded correctly?
+              </summary>
+
+              <p className="text-gray-300 text-sm mt-2">
+                After a successful upload, you will receive an on-screen
+                confirmation stating that your poster was received and
+                is awaiting approval.
+              </p>
+            </details>
+
+          </div>
+
+          {/* Display upload button after image is selected */}
           {file && (
-            <div className="translate-y-5">
+            <div className="translate-y-2">
+
               <p className="text-white">
-                All submissions are manually reviewed before being displayed on the kiosk.
+                All submissions are manually reviewed before being displayed
+                on the kiosk.
               </p>
 
               <button
                 onClick={uploadImage}
-                className="w-full block text-white bg-red-900 hover:bg-red-800 py-3 px-4
-                           rounded-lg shadow text-center transition hover:-translate-y-1 mt-4"
+                disabled={uploading}
+                className="w-full block text-white bg-red-900 hover:bg-red-800 disabled:bg-neutral-600 py-3 px-4 rounded-lg shadow text-center transition hover:-translate-y-1 mt-4"
               >
-                Upload
+                {uploading ? 'Uploading...' : 'Upload'}
               </button>
+
             </div>
           )}
 
-          {/* Upload message */}
+          {/* On-screen notification */}
           {uploadMessage && (
-            <p className="text-white text-center mt-6">
-              {uploadMessage}
-            </p>
+            <div
+              role="status"
+              aria-live="polite"
+              className={`mt-6 p-4 rounded-lg border text-center ${
+                messageType === 'success'
+                  ? 'bg-green-900/30 border-green-600 text-green-300'
+                  : messageType === 'error'
+                  ? 'bg-red-900/30 border-red-600 text-red-300'
+                  : 'bg-blue-900/30 border-blue-600 text-blue-300'
+              }`}
+            >
+
+              <p className="font-semibold">
+                {messageType === 'success'
+                  ? 'Upload Successful!'
+                  : messageType === 'error'
+                  ? 'Upload Error'
+                  : 'Please Wait'}
+              </p>
+
+              <p className="text-sm mt-2">
+                {uploadMessage}
+              </p>
+
+            </div>
           )}
 
           {/* Image preview */}
@@ -184,7 +312,9 @@ function Upload() {
       {/* Fireworks popup */}
       {showFireworks && (
         <div className="fixed inset-0 z-50 bg-black bg-opacity-90 flex flex-col items-center justify-center">
+
           <div className="flex gap-4">
+
             <img
               src={firework}
               alt="firework"
@@ -196,13 +326,16 @@ function Upload() {
               alt="firework"
               className="w-64 h-64 object-contain"
             />
+
           </div>
 
           <p className="text-red-500 font-bold text-2xl mt-4">
             Poster Submitted!
           </p>
+
         </div>
       )}
+
     </div>
   );
 }

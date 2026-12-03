@@ -494,6 +494,19 @@ const CampusMap = () => {
     }
   };
 
+  // POPUP PLACEMENT: open the popup next to the clicked building
+  // Buildings on the right side of the map open the popup to the LEFT of the marker,
+  // and buildings near the top/bottom of the map shift the popup so it stays on the map.
+  const popupLeft = activeBuilding ? parseFloat(activeBuilding.left) : 0;
+  const popupTop = activeBuilding ? parseFloat(activeBuilding.top) : 0;
+
+  const popupPlacementClass = [
+    "popup-next-to-building",
+    popupLeft > 55 ? "popup-flip-left" : "",
+    popupTop < 25 ? "popup-align-top" : "",
+    popupTop > 70 ? "popup-align-bottom" : "",
+  ].join(" ");
+
   return (
     <div className="map-page">
 
@@ -538,7 +551,13 @@ const CampusMap = () => {
 
         {/* POPUP */}
         {activeBuilding && (
-          <div className="popup-card">
+          <div
+            className={`popup-card ${popupPlacementClass}`}
+            style={{
+              top: activeBuilding.top,
+              left: activeBuilding.left,
+            }}
+          >
 
             <button
               className="close-popup"

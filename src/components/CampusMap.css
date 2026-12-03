@@ -231,3 +231,31 @@
   color: #700000;
   text-decoration: underline;
 }
+
+/* POPUP NEXT TO BUILDING */
+/* Places the popup beside the building that was clicked instead of in the corner.
+   The JS sets top/left to the building's position; these rules shift the popup
+   so it sits just to the side of the marker. */
+.popup-card.popup-next-to-building {
+  right: auto;
+
+  --popup-x: 24px;
+  --popup-y: -50%;
+
+  transform: translate(var(--popup-x), var(--popup-y));
+}
+
+/* Buildings on the right side of the map: open the popup to the LEFT of the marker */
+.popup-card.popup-next-to-building.popup-flip-left {
+  --popup-x: calc(-100% - 24px);
+}
+
+/* Buildings near the top of the map: popup starts at the marker and opens downward */
+.popup-card.popup-next-to-building.popup-align-top {
+  --popup-y: -20px;
+}
+
+/* Buildings near the bottom of the map: popup ends at the marker and opens upward */
+.popup-card.popup-next-to-building.popup-align-bottom {
+  --popup-y: calc(-100% + 20px);
+}

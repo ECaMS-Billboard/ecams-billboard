@@ -15,6 +15,7 @@ const buildings = [
 
     details: [
       "Human Resorces, College of Buisness, Convocation Hall, Presidental Gallery, Facilities, Flight Deck, Innovation Hub, Lowell Stahl Center",
+      "Brother James Miller, FSC Chapel, Multifaith Prayer Space, Dean of Business",
     ],
 
     top: "14%",
@@ -32,6 +33,7 @@ const buildings = [
       "Lower Floor: Physics, Greenhouse",
       "Ground Floor: Chemistry, Engineering",
       "Upper Floor: Biology",
+      "Ground Floor: Cadaver Lab, Likens Virtual Reality Lab, Dean of Aviation, Science and Technology, Charlie’s Place",
     ],
 
     top: "37%",
@@ -93,6 +95,7 @@ const buildings = [
 
     details: [
       "Justice, Law and Public Safety Studies, Political Science, Psychology, Sociology, Social Work, Dean/Education and Social Sciences",
+      "Recreation and Fitness Center, Fieldhouse, Neil Carey Arena, Seiler Room, Swimming Pool",
     ],
 
     top: "49%",
@@ -111,6 +114,10 @@ const buildings = [
       "Ground Floor: Financial Aid, Registrar, Career Services",
       "First Floor: Library, Writing Center",
       "Third Floor: Veterans Affairs, Academic Services",
+      "Ground Floor: Business Office/Student Accounts, Diversity Officer, Purchasing, Residence Life, SGPCE Advising Office, Student Services and Retention",
+      "First Floor: Faculty Center for Teaching and Learning",
+      "Third Floor: Mission & Identity, Community Engaged Learning, Flyer Success Network, Gros Institute, International Student Services, Military Education Resource Center, Study Abroad",
+      "Lactation Station",
     ],
 
     top: "44%",
@@ -143,6 +150,7 @@ const buildings = [
       "Ground Floor: Bookstore, Courtyard Cafe, Mailroom, Marketing and Communications",
       "Second Floor: English, Radio/TV Brodcast Studio, Dean/Humanities/Fine Arts and Communications, Damian Auditorium",
       "Third Floor: Education",
+      "Ground Floor: Multifaith Prayer Space",
     ],
 
     top: "69%",
@@ -159,6 +167,7 @@ const buildings = [
     details: [
       "Lower Level: Student Engagement",
       "First Floor: Dining Hall",
+      "Lower Level: Multicultural Student Enrichment, Student Senate, Common Grounds",
     ],
 
     top: "69%",
@@ -204,6 +213,7 @@ const dormitories = [
       "Connected to the College of Business, Convocation Hall",
       "Building Amentities: common lounge, pool table, ping pong table, vending machines, TV, kitchen and laundry,",
       "Total Occupancy: 52 Students",
+      "Peace Garden",
     ],
 
     top: "17%",
@@ -366,6 +376,7 @@ const dormitories = [
       "Single/Double Rooms",
       "Co-ed by Section",
       "Building Amentities: common lounge, pool table, ping pong table, vending machines, TV, kitchen and laundry,",
+      "Lower Level: Occupational Therapy",
       "Total Occupancy: 125 Students"
     ],
 
@@ -390,6 +401,7 @@ const dormitories = [
       "Co-ed by Section",
       "Building Amentities: common lounge, pool table, ping pong table, vending machines, TV, kitchen and laundry,",
       "Total Occupancy: 95 Students",
+      "Lower Level: Student Wellness Center",
     ],
 
     top: "78%",
@@ -413,6 +425,7 @@ const dormitories = [
       "Co-ed by Section",
       "Building Amentities: common lounge, pool table, ping pong table, vending machines, TV, kitchen and laundry,",
       "Total Occupancy: 95 Students",
+      "Lower Level: Communications, The Flyer Newspaper",
     ],
 
     top: "78%",
@@ -617,4 +630,3 @@ const CampusMap = () => {
 };
 
 export default CampusMap;
-

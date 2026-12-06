@@ -3,32 +3,23 @@ import React, { useEffect, useState } from "react";
 function Calendar() {
   const [events, setEvents] = useState({});
 
-  const sheetUrl =
-    "https://docs.google.com/spreadsheets/d/e/2PACX-1vR2_gd5CM0S7ANLOkS-8LOFkzK2Mv42op2-GSM5H3pzG9MYDY0cHkHMQ5bqYD521gzr5lHI1T-S6Iig/pub?output=csv";
-
+ 
   // Get events from Google Sheets
-  useEffect(() => {
-  fetch(sheetUrl)
-    .then((response) => response.text())
-    .then((text) => {
-      const lines = text.trim().split(/\r?\n/);
+  
+useEffect(() => {
+  fetch(`${process.env.REACT_APP_API_URL}/api/calendar`)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("Failed to fetch calendar events");
+      }
+
+      return response.json();
+    })
+    .then((data) => {
       const eventData = {};
 
-      lines.slice(1).forEach((line) => {
-        const parts = line.split(",");
-
-        if (parts.length < 2) {
-          return;
-        }
-
-        const date = parts[0].trim();
-        const event = parts.slice(1).join(",").trim();
-
-        const [month, day, year] = date.split("/").map(Number);
-
-        if (!month || !day || !year || !event) {
-          return;
-        }
+      data.forEach((item) => {
+        const [year, month, day] = item.date.split("-").map(Number);
 
         if (!eventData[year]) {
           eventData[year] = {};
@@ -42,7 +33,7 @@ function Calendar() {
           eventData[year][month][day] = [];
         }
 
-        eventData[year][month][day].push(event);
+        eventData[year][month][day].push(item.title);
       });
 
       setEvents(eventData);
@@ -51,6 +42,7 @@ function Calendar() {
       console.error("Error loading calendar events:", error);
     });
 }, []);
+
   // Get the current date in Central Time
   const now = new Date();
 

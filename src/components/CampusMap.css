@@ -215,20 +215,3 @@
   color: #700000;
   text-decoration: underline;
 }
-
-/* SMALLER SCREENS */
-@media (max-width: 600px) {
-  .map-info {
-    width: 90%;
-  }
-
-  .popup-card {
-    width: 230px;
-    padding: 14px;
-  }
-
-  .hotspot-marker {
-    width: 22px;
-    height: 22px;
-  }
-}

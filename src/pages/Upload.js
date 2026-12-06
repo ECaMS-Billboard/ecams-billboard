@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { API_BASE_URL } from "../config";
 import firework from './fireworks/firework.gif';
@@ -213,7 +212,7 @@ function Upload() {
               <p className="text-gray-300 text-sm mt-2">
                 Upload the original, high-resolution image whenever possible.
                 PNG and JPEG formats are recommended. Please keep image size
-                to about 1024 x 1536 px for best use and approval
+                around standard potrait size for best use and approval
               </p>
             </details>
 

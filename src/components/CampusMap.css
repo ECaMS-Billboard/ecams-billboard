@@ -7,62 +7,11 @@
   color: white;
 }
 
-.map-container {
-  position: relative;
-  display: inline-block;
-}
-
-.map-image {
-  width: 100%;
-  border-radius: 10px;
-}
-
-/* Info section */
-.map-info {
-  width: 80%;
-  margin-top: 30px;
-  text-align: left;
-}
-
-.map-info h2 {
-  margin-bottom: 5px;
-}
-
-.subtext {
-  color: #9ca3af;
-  margin-bottom: 20px;
-}
-
-.building {
-  margin-bottom: 20px;
-}
-
-.building h3 {
-  margin-bottom: 5px;
-}
-
-.building ul {
-  padding-left: 20px;
-}
-
-.dorm {
-  margin-bottom: 20px;
-}
-
-.dorm h3 {
-  margin-bottom: 5px;
-}
-
-.dorm ul {
-  padding-left: 20px;
-}
-
 /* MAP CONTAINER */
 .map-container {
   position: relative;
   display: inline-block;
   z-index: 10;
-
   transition: box-shadow 0.3s;
 }
 
@@ -73,33 +22,33 @@
 .map-image {
   width: 100%;
   display: block;
+  border-radius: 10px;
 }
 
 /* HOTSPOTS */
 .hotspot {
   position: absolute;
-
   transform: translate(-50%, -50%);
-
   cursor: pointer;
-
   z-index: 10;
+}
+
+/* KEEP ACTIVE POPUP ABOVE OTHER MARKERS */
+.hotspot.active-hotspot {
+  z-index: 1000;
 }
 
 /* BUTTON STYLE */
 .hotspot-marker {
   width: 28px;
   height: 28px;
-
   border-radius: 8px;
-
   background: linear-gradient(135deg, #ff4d4d, #990000);
-
   border: 2px solid white;
 
   box-shadow:
-    0 0 12px rgba(255,0,0,0.7),
-    0 0 20px rgba(255,0,0,0.4);
+    0 0 12px rgba(255, 0, 0, 0.7),
+    0 0 20px rgba(255, 0, 0, 0.4);
 
   transition: all 0.25s ease;
 }
@@ -108,35 +57,55 @@
   transform: scale(1.2) rotate(10deg);
 
   box-shadow:
-    0 0 18px rgba(255,0,0,1),
-    0 0 30px rgba(255,0,0,0.8);
+    0 0 18px rgba(255, 0, 0, 1),
+    0 0 30px rgba(255, 0, 0, 0.8);
 }
 
 /* POPUP */
 .popup-card {
   position: absolute;
-
-  top: 10%;
-  right: 5%;
+  top: 50%;
+  left: calc(100% + 12px);
+  transform: translateY(-50%);
 
   width: 260px;
+  max-width: calc(100vw - 40px);
+  box-sizing: border-box;
 
   background: white;
   color: #111827;
 
   border-radius: 14px;
-
   padding: 18px;
 
-  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
 
   z-index: 1000;
+  cursor: default;
 }
 
-/* CLOSE */
+/* DISPLAY POPUP TO THE LEFT */
+.popup-card.popup-left {
+  left: auto;
+  right: calc(100% + 12px);
+}
+
+/* DISPLAY POPUP BELOW MARKERS NEAR THE TOP */
+.popup-card.popup-below {
+  top: 0;
+  transform: none;
+}
+
+/* DISPLAY POPUP ABOVE MARKERS NEAR THE BOTTOM */
+.popup-card.popup-above {
+  top: auto;
+  bottom: 0;
+  transform: none;
+}
+
+/* CLOSE BUTTON */
 .close-popup {
   position: absolute;
-
   top: 8px;
   right: 12px;
 
@@ -144,11 +113,10 @@
   border: none;
 
   font-size: 20px;
-
   cursor: pointer;
 }
 
-/* BUTTON */
+/* POPUP BUTTON */
 .popup-btn {
   margin-top: 12px;
 
@@ -156,11 +124,9 @@
   color: white;
 
   border: none;
-
   padding: 10px 14px;
 
   border-radius: 8px;
-
   cursor: pointer;
 }
 
@@ -168,19 +134,34 @@
   background: #700000;
 }
 
+/* BUILDING INFO SECTION */
+.map-info {
+  width: 80%;
+  margin-top: 30px;
+  text-align: left;
+}
+
+.map-info h2 {
+  margin-bottom: 15px;
+}
+
 /* BUILDING CARDS */
 .building {
   background: #1f2937;
-
   padding: 18px;
-
   margin-bottom: 18px;
-
   border-radius: 12px;
 
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 }
 
+.building h3 {
+  margin-bottom: 5px;
+}
+
+.building ul {
+  padding-left: 20px;
+}
 
 /* DORMITORY MARKERS */
 .dorm-hotspot .hotspot-marker {
@@ -198,18 +179,22 @@
     0 0 30px rgba(0, 76, 153, 0.8);
 }
 
-
-/* DORMITORY CARDS */
+/* DORMITORY INFO CARDS */
 .dorm {
   background: #1f2937;
-
   padding: 18px;
-
   margin-bottom: 18px;
-
   border-radius: 12px;
 
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.dorm h3 {
+  margin-bottom: 5px;
+}
+
+.dorm ul {
+  padding-left: 20px;
 }
 
 /* BUILDING LOCATION LINK */
@@ -223,11 +208,27 @@
   font-weight: 600;
 
   text-decoration: none;
-
   transition: color 0.2s ease;
 }
 
 .location-link:hover {
   color: #700000;
   text-decoration: underline;
+}
+
+/* SMALLER SCREENS */
+@media (max-width: 600px) {
+  .map-info {
+    width: 90%;
+  }
+
+  .popup-card {
+    width: 230px;
+    padding: 14px;
+  }
+
+  .hotspot-marker {
+    width: 22px;
+    height: 22px;
+  }
 }

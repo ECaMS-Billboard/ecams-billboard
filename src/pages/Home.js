@@ -72,7 +72,7 @@ function Home({ links }) {
                   </div>
 
                   {/* Description */}
-                  <p className="text-red-500 font-medium group-hover:underline">
+                  <p className="text-white font-semibold">
                     {link.description || "Click to learn more about this feature."}
                   </p>
 

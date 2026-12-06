@@ -7,7 +7,6 @@ function Upload() {
   const [image, setImage] = useState(null);
   const [file, setFile] = useState(null);
   const [email, setEmail] = useState('');
-  const [addToCalendar, setAddToCalendar] = useState(false);
   const [eventDate, setEventDate] = useState('');
   const [uploadMessage, setUploadMessage] = useState('');
   const [messageType, setMessageType] = useState('');
@@ -60,7 +59,6 @@ function Upload() {
 
     formData.append('description', 'UPLOAD TEST');
     formData.append('notes', 'UPLOAD TEST');
-    formData.append('addToCalendar', addToCalendar ? 'true' : 'false');
 
     if (expiryDate) {
       formData.append('expiresAt', expiryDate);
@@ -105,7 +103,6 @@ function Upload() {
       setEmail('');
       setEventDate('');
       setExpiryDate('');
-      setAddToCalendar(false);
 
       // Reset file input
       const fileInput = document.getElementById('fileInput');
@@ -180,17 +177,6 @@ function Upload() {
               className="w-full text-white bg-neutral-700 py-3 px-4 rounded-lg shadow"
             />
           </div>
-
-          {/* Calendar checkbox */}
-          <label className="flex items-center gap-3 text-white cursor-pointer">
-            <input
-              type="checkbox"
-              checked={addToCalendar}
-              onChange={(e) => setAddToCalendar(e.target.checked)}
-              className="h-5 w-5 accent-red-600"
-            />
-            <span>Do you want this slide's event to be added to the calendar?</span>
-          </label>
 
           {/* Choose image button */}
           <button

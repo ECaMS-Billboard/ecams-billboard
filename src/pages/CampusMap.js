@@ -11,7 +11,6 @@ const buildings = [
       "https://www.google.com/maps/search/?api=1&query=St.+Charles+Borromeo+North+Hall+Lewis+University",
     details: [
       "Human Resorces, College of Buisness, Convocation Hall, Presidental Gallery, Facilities, Flight Deck, Innovation Hub, Lowell Stahl Center",
-      "Brother James Miller, FSC Chapel, Multifaith Prayer Space, Dean of Business",
     ],
     top: "14%",
     left: "72%",
@@ -25,7 +24,6 @@ const buildings = [
       "Lower Floor: Physics, Greenhouse",
       "Ground Floor: Chemistry, Engineering",
       "Upper Floor: Biology",
-      "Ground Floor: Cadaver Lab, Likens Virtual Reality Lab, Dean of Aviation, Science and Technology, Charlie’s Place",
     ],
     top: "37%",
     left: "50%",
@@ -63,7 +61,6 @@ const buildings = [
     shortDescription: "The Gymnasium",
     details: [
       "Justice, Law and Public Safety Studies, Political Science, Psychology, Sociology, Social Work, Dean/Education and Social Sciences",
-      "Recreation and Fitness Center, Fieldhouse, Neil Carey Arena, Seiler Room, Swimming Pool",
     ],
     top: "49%",
     left: "34.5%",
@@ -78,10 +75,6 @@ const buildings = [
       "Ground Floor: Financial Aid, Registrar, Career Services",
       "First Floor: Library, Writing Center",
       "Third Floor: Veterans Affairs, Academic Services",
-      "Ground Floor: Business Office/Student Accounts, Diversity Officer, Purchasing, Residence Life, SGPCE Advising Office, Student Services and Retention",
-      "First Floor: Faculty Center for Teaching and Learning",
-      "Third Floor: Mission & Identity, Community Engaged Learning, Flyer Success Network, Gros Institute, International Student Services, Military Education Resource Center, Study Abroad",
-      "Lactation Station",
     ],
     top: "44%",
     left: "59.5%",
@@ -106,7 +99,6 @@ const buildings = [
       "Ground Floor: Bookstore, Courtyard Cafe, Mailroom, Marketing and Communications",
       "Second Floor: English, Radio/TV Brodcast Studio, Dean/Humanities/Fine Arts and Communications, Damian Auditorium",
       "Third Floor: Education",
-      "Ground Floor: Multifaith Prayer Space",
     ],
     top: "69%",
     left: "47%",
@@ -119,7 +111,6 @@ const buildings = [
     details: [
       "Lower Level: Student Engagement",
       "First Floor: Dining Hall",
-      "Lower Level: Multicultural Student Enrichment, Student Senate, Common Grounds",
     ],
     top: "69%",
     left: "36.5%",
@@ -157,7 +148,6 @@ const dormitories = [
       "Connected to the College of Business, Convocation Hall",
       "Building Amentities: common lounge, pool table, ping pong table, vending machines, TV, kitchen and laundry,",
       "Total Occupancy: 52 Students",
-      "Peace Garden",
     ],
     top: "17%",
     left: "70.5%",
@@ -286,7 +276,7 @@ const dormitories = [
       "Single/Double Rooms",
       "Co-ed by Section",
       "Building Amentities: common lounge, pool table, ping pong table, vending machines, TV, kitchen and laundry,",
-      "Total Occupancy: 125 Students"
+      "Total Occupancy: 125 Students",
     ],
     top: "81.5%",
     left: "28.5%",
@@ -305,7 +295,6 @@ const dormitories = [
       "Co-ed by Section",
       "Building Amentities: common lounge, pool table, ping pong table, vending machines, TV, kitchen and laundry,",
       "Total Occupancy: 95 Students",
-      "Lower Level: Student Wellness Center",
     ],
     top: "78%",
     left: "34%",
@@ -324,7 +313,6 @@ const dormitories = [
       "Co-ed by Section",
       "Building Amentities: common lounge, pool table, ping pong table, vending machines, TV, kitchen and laundry,",
       "Total Occupancy: 95 Students",
-      "Lower Level: Communications, The Flyer Newspaper",
     ],
     top: "78%",
     left: "42.75%",
@@ -381,6 +369,23 @@ const CampusMap = () => {
     }
   };
 
+  // Render a building or dormitory marker and its popup.
+  const renderHotspot = (item, isDormitory, index) => {
+    const isActive = activeBuilding === item;
+
+    const topPosition = parseFloat(item.top);
+    const leftPosition = parseFloat(item.left);
+
+    const popupSide = leftPosition > 60 ? "popup-left" : "popup-right";
+
+    let popupVertical = "";
+
+    if (topPosition < 20) {
+      popupVertical = "popup-below";
+    } else if (topPosition > 70) {
+      popupVertical = "popup-above";
+    }
+
     return (
       <div
         key={`${isDormitory ? "dorm" : "building"}-${item.id}-${index}`}
@@ -397,22 +402,9 @@ const CampusMap = () => {
 
         {isActive && (
           <div
-            key={dorm.id}
-            className="hotspot dorm-hotspot"
-            style={{
-              top: dorm.top,
-              left: dorm.left,
-            }}
-            onClick={() => setActiveBuilding(dorm)}
+            className={`popup-card ${popupSide} ${popupVertical}`}
+            onClick={(event) => event.stopPropagation()}
           >
-            <div className="hotspot-marker"></div>
-          </div>
-        ))}
-
-        {/* POPUP */}
-        {activeBuilding && (
-          <div className="popup-card">
-
             <button
               className="close-popup"
               onClick={(event) => {

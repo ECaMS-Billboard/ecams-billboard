@@ -45,7 +45,7 @@ function Home({ links }) {
       {/*CARDS SECTION */}
       <div className="p-8">
       <div className="min-h-screen w-full bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/holiday/background.jpg')"
+        style={{ backgroundImage: "url('/holiday/background3.jpg')"
       }}>
         <div className="max-w-7xl mx-auto">
 

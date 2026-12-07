@@ -7,7 +7,7 @@ export default function Navigationbar({ searchTerm, setSearchTerm }) {
     //   <div className="bg-black flex items-center justify-center py-2">
     // ** Note: I edited the header, so when the holidays are over, delete the header below and un-comment the header and div above to return to the default home screen
     <header className='w-full sticky top-0 z-50 flex items-center justify-center py-2 bg-repeat-x bg-center'
-      style={{backgroundImage: "url('/holiday/SnowflakeBanner2.jpg')",
+      style={{backgroundImage: "url('/holiday/banner2.jpg')",
         backgroundSize: "auto 100%",
       }}>
         <Link to="/">

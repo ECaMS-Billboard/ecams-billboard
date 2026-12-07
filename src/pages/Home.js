@@ -44,6 +44,14 @@ function Home({ links }) {
 
       {/*CARDS SECTION */}
       <div className="p-8">
+      {/* NOTE: I edited the div below, so when the holidays are over you can delete the one div class below, and un-comment the div class above */}
+      {/* <div className="relative min-h-screen flex items-center justify-center overflow-hidden p-8">
+        <video className="absolute inset-0 w-full h-full object-cover -z-10" 
+        autoPlay 
+        loop 
+        muted 
+        playsInline 
+        src="/holiday/snowflakeBackground.mp4"/> */}
         <div className="max-w-7xl mx-auto">
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -89,6 +97,7 @@ function Home({ links }) {
 
         </div>
       </div>
+      {/* </div> */}
 
     </div>
   );

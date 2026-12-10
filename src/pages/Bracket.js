@@ -119,7 +119,7 @@ const fetchWinners = () => {
     <div className="min-h-screen bg-black text-white py-12 px-4">
       <div className="max-w-4xl mx-auto text-center">
         <h1 className="text-red-600 text-4xl font-bold mb-6">
-  Favorite Flower
+  Song of the month
 </h1>
 
 <div className="mb-6">

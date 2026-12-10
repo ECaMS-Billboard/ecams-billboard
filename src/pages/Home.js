@@ -44,6 +44,9 @@ function Home({ links }) {
 
       {/*CARDS SECTION */}
       <div className="p-8">
+      <div className="min-h-screen w-full bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/holiday/background.jpg')"
+      }}>
         <div className="max-w-7xl mx-auto">
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -72,7 +75,7 @@ function Home({ links }) {
                   </div>
 
                   {/* Description */}
-                  <p className="text-red-500 font-medium group-hover:underline">
+                  <p className="text-white font-semibold">
                     {link.description || "Click to learn more about this feature."}
                   </p>
 
@@ -88,6 +91,7 @@ function Home({ links }) {
           </div>
 
         </div>
+      </div>
       </div>
 
     </div>

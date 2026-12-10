@@ -81,7 +81,7 @@ const CapstoneProducts = () => {
                 More Capstone Products Coming Soon.
             </h2>
             <p className="mt-8 text-sm text-gray-500">
-            © 2025 Lewis University • Powered by ECaMS
+            © 2026 Lewis University • Powered by ECaMS
           </p>
         </div>
     );
